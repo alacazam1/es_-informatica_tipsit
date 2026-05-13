@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HeroEdit } from './hero-edit';
+import { Deposit } from './deposit';
 
-describe('HeroEdit', () => {
-  let component: HeroEdit;
-  let fixture: ComponentFixture<HeroEdit>;
+describe('Deposit', () => {
+  let component: Deposit;
+  let fixture: ComponentFixture<Deposit>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeroEdit]
+      imports: [Deposit]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(HeroEdit);
+    fixture = TestBed.createComponent(Deposit);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

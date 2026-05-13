@@ -1,10 +1,15 @@
 import { Routes } from '@angular/router';
-import { HeroEdit } from './hero-edit/hero-edit';
-import { HeroList } from './hero-list/hero-list';
+import { Home } from './operation/home/home';
+import { Deposit } from './operation/deposit/deposit';
+import { Withdraw } from './operation/withdraw/withdraw';
+import { Transfer } from './operation/transfer/transfer';
 
 export const routes: Routes = [
 
-    { path: 'list', component: HeroList },
-    { path: 'edit', component: HeroEdit},
+    { path: 'home', component: Home },
+    { path: 'deposit', component: Deposit },
+    { path: 'withdraw', component: Withdraw },
+    { path: 'transfer', component: Transfer },
+    { path: 'history', component: History },
     { path: '**', redirectTo: '' } // Catch-all per rotte sconosciute
 ];

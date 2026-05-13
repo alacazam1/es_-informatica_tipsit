@@ -1,7 +1,13 @@
-<navbar>
-    <button><a routerLink="/home">Home</a></button>
-    <button><a routerLink="/deposito">Deposito</a></button>
-    <button><a routerLink="/prelievo">Prelievo</a></button>
-    <button><a routerLink="/transazioni">Transazioni</a></button>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-</navbar>
+<nav class="navbar bg-body-tertiary">
+  <form class="container-fluid justify-content-start">
+    <a routerLink="/deposit"><button class="btn btn-sm btn-outline-secondary" type="button">Deposit </button></a>
+    <a routerLink="/withdraw"><button class="btn btn-sm btn-outline-secondary" type="button">Withdraw </button></a>
+    <a routerLink="/transfer"><button class="btn btn-sm btn-outline-secondary" type="button">Transfer </button></a>
+    <a routerLink="/balance"><button class="btn btn-sm btn-outline-secondary" type="button">Balance </button></a>
+    <a routerLink="/history"><button class="btn btn-sm btn-outline-secondary" type="button">History </button></a>
+  </form>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+ 
