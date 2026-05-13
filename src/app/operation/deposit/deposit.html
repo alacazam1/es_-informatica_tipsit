@@ -1,1 +1,22 @@
-<p>deposit works!</p>
+<div class="page">
+  <header class="page-head">
+    <a routerLink="/home" class="back">← Home</a>
+    <h1>Deposito</h1>
+    <p class="sub">Aggiungi fondi al saldo (simulazione)</p>
+  </header>
+
+  <form class="card form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Importo (EUR)</span>
+      <input type="number" name="amount" [(ngModel)]="amount" min="0.01" step="0.01" required />
+    </label>
+    <label class="field">
+      <span>Nota (opzionale)</span>
+      <input type="text" name="note" [(ngModel)]="note" maxlength="120" placeholder="es. stipendio" />
+    </label>
+    @if (message()) {
+      <p class="banner" [class.banner--err]="error()">{{ message() }}</p>
+    }
+    <button type="submit" class="btn btn-primary btn-block">Conferma deposito</button>
+  </form>
+</div>

@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideRouter } from '@angular/router';
+import { routes } from '../../app.routes';
 import { Withdraw } from './withdraw';
 
 describe('Withdraw', () => {
@@ -8,7 +9,8 @@ describe('Withdraw', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Withdraw]
+      imports: [Withdraw],
+      providers: [provideRouter(routes)],
     })
     .compileComponents();
 

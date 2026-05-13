@@ -1,0 +1,34 @@
+<div class="page">
+  <header class="page-head">
+    <a routerLink="/home" class="back">← Home</a>
+    <h1>Movimenti</h1>
+    <p class="sub">Cronologia delle operazioni sul tuo conto</p>
+  </header>
+
+  @if (bank.sortedTransactions().length === 0) {
+    <div class="empty card">
+      <p>Non hai ancora movimenti.</p>
+      <a routerLink="/deposit" class="btn btn-primary">Deposito</a>
+    </div>
+  } @else {
+    <ul class="tx-list">
+      @for (tx of bank.sortedTransactions(); track tx.id) {
+        <li class="tx card" [class.tx--in]="tx.type === 'deposit'" [class.tx--out]="tx.type !== 'deposit'">
+          <div class="tx-main">
+            <span class="tx-title">{{ label(tx) }}</span>
+            @if (tx.counterparty) {
+              <span class="tx-sub">→ {{ tx.counterparty }}</span>
+            }
+            @if (tx.note) {
+              <span class="tx-note">{{ tx.note }}</span>
+            }
+            <time class="tx-time">{{ tx.createdAt | date: 'dd MMM yyyy, HH:mm' }}</time>
+          </div>
+          <div class="tx-amount" [class.positive]="tx.type === 'deposit'">
+            {{ sign(tx) }}{{ bank.formatMoney(tx.amount) }}
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

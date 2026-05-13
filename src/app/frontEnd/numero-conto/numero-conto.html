@@ -1,3 +1,29 @@
-<h1> Inserisci il numero del tuo conto </h1>
-<input type="text" placeholder="Numero conto">
-<button> Conferma </button>
+<div class="page">
+  <header class="page-head">
+    <a routerLink="/home" class="back">← Home</a>
+    <h1>Apri il conto</h1>
+    <p class="sub">Nome e IBAN del titolare. Alla prima configurazione ricevi un saldo iniziale di € 2.500.</p>
+  </header>
+
+  <form class="card form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Nome e cognome</span>
+      <input type="text" name="holder" [(ngModel)]="holder" required maxlength="80" />
+    </label>
+    <label class="field">
+      <span>IBAN</span>
+      <input
+        type="text"
+        name="iban"
+        [(ngModel)]="iban"
+        required
+        autocomplete="off"
+        placeholder="IT60 X054 2811 1010 0000 0123 456"
+      />
+    </label>
+    @if (error) {
+      <p class="banner banner--err">{{ error }}</p>
+    }
+    <button type="submit" class="btn btn-primary btn-block">Conferma e continua</button>
+  </form>
+</div>

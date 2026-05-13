@@ -1,1 +1,66 @@
-<p>home works!</p>
+<div class="home">
+  @if (bank.isOnboarded()) {
+    <section class="balance-hero card card--glow">
+      <p class="eyebrow">Saldo disponibile</p>
+      <p class="balance">{{ bank.formatMoney(bank.balance()) }}</p>
+      <p class="meta">{{ bank.accountHolder() }} · {{ bank.maskedIban() }}</p>
+      <div class="quick">
+        <a routerLink="/deposit" class="pill pill--primary">Deposito</a>
+        <a routerLink="/withdraw" class="pill">Preleva</a>
+        <a routerLink="/exchange-fiat" class="pill">Cambio FIAT</a>
+        <a routerLink="/exchange-crypto" class="pill">Crypto</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Recenti</h2>
+        <a routerLink="/history" class="link-all">Tutti</a>
+      </div>
+      @if (bank.sortedTransactions().length === 0) {
+        <p class="muted">Nessun movimento. Inizia con un deposito.</p>
+      } @else {
+        <ul class="mini-list">
+          @for (tx of bank.sortedTransactions().slice(0, 4); track tx.id) {
+            <li class="mini-tx">
+              <span class="mini-label">
+                @switch (tx.type) {
+                  @case ('deposit') {
+                    Deposito
+                  }
+                  @case ('withdraw') {
+                    Prelievo
+                  }
+                  @case ('exchange_fiat') {
+                    Cambio FIAT
+                  }
+                  @case ('exchange_crypto') {
+                    Cambio crypto
+                  }
+                  @default {
+                    Operazione
+                  }
+                }
+              </span>
+              <span class="mini-amt" [class.plus]="tx.type === 'deposit'">
+                {{ tx.type === 'deposit' ? '+' : '−' }}{{ bank.formatMoney(tx.amount) }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  } @else {
+    <section class="onboard card card--glow">
+      <h1>Il tuo conto, in stile moderno</h1>
+      <p class="lead">
+        Configura nome e IBAN per simulare depositi, prelievi e cambio valuta (FIAT e crypto). I dati restano nel
+        browser (localStorage).
+      </p>
+      <div class="cta-row">
+        <a routerLink="/setup" class="btn btn-primary">Apri il conto</a>
+        <a routerLink="/login" class="btn btn-ghost">Ho già un profilo</a>
+      </div>
+    </section>
+  }
+</div>

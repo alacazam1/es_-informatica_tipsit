@@ -1,13 +1,18 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-<nav class="navbar bg-body-tertiary">
-  <form class="container-fluid justify-content-start">
-    <a routerLink="/deposit"><button class="btn btn-sm btn-outline-secondary" type="button">Deposit </button></a>
-    <a routerLink="/withdraw"><button class="btn btn-sm btn-outline-secondary" type="button">Withdraw </button></a>
-    <a routerLink="/transfer"><button class="btn btn-sm btn-outline-secondary" type="button">Transfer </button></a>
-    <a routerLink="/balance"><button class="btn btn-sm btn-outline-secondary" type="button">Balance </button></a>
-    <a routerLink="/history"><button class="btn btn-sm btn-outline-secondary" type="button">History </button></a>
-  </form>
+<nav class="topnav">
+  <div class="topnav__brand">
+    <a routerLink="/home" class="logo">bank123</a>
+  </div>
+  <div class="topnav__links">
+    <a routerLink="/home" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    @if (bank.isOnboarded()) {
+      <a routerLink="/deposit" routerLinkActive="is-active">Deposito</a>
+      <a routerLink="/withdraw" routerLinkActive="is-active">Preleva</a>
+      <a routerLink="/exchange-fiat" routerLinkActive="is-active">FIAT</a>
+      <a routerLink="/exchange-crypto" routerLinkActive="is-active">Crypto</a>
+      <a routerLink="/history" routerLinkActive="is-active">Movimenti</a>
+    } @else {
+      <a routerLink="/setup" routerLinkActive="is-active">Apri conto</a>
+      <a routerLink="/login" routerLinkActive="is-active">Accedi</a>
+    }
+  </div>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
- 
