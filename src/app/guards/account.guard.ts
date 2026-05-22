@@ -2,11 +2,11 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { BankingService } from '../banking.service';
 
-export const onboardingGuard: CanActivateFn = () => {
+export const accountGuard: CanActivateFn = () => {
   const bank = inject(BankingService);
   const router = inject(Router);
-  if (!bank.isOnboarded()) {
-    return router.createUrlTree(['/setup']);
+  if (!bank.hasAccount()) {
+    return router.createUrlTree(['/account']);
   }
   return true;
 };

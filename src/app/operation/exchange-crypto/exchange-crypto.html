@@ -1,26 +1,22 @@
 <div class="page">
   <header class="page-head">
     <a routerLink="/home" class="back">← Home</a>
-    <h1>Cambio crypto</h1>
-    <p class="sub">Saldo EUR: {{ bank.formatMoney(bank.balance()) }} — tassi dimostrativi</p>
+    <h1>Saldo in crypto</h1>
+    <p class="sub">Saldo: {{ bank.formatMoney(bank.balance()) }}</p>
   </header>
 
   <form class="card form" (ngSubmit)="submit()">
     <label class="field">
-      <span>Acquisti (crypto)</span>
+      <span>Crypto</span>
       <select name="target" [(ngModel)]="target">
         @for (c of bank.cryptoOptions; track c) {
           <option [ngValue]="c">{{ c }}</option>
         }
       </select>
     </label>
-    <label class="field">
-      <span>Paghi in EUR</span>
-      <input type="number" name="amount" [(ngModel)]="amount" min="0.01" step="0.01" required />
-    </label>
     @if (message()) {
       <p class="banner" [class.banner--err]="error()">{{ message() }}</p>
     }
-    <button type="submit" class="btn btn-primary btn-block">Conferma acquisto crypto</button>
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="bank.loading()">Calcola</button>
   </form>
 </div>

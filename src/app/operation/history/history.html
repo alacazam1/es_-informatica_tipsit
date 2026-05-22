@@ -1,4 +1,4 @@
-<div class="page">
+<div class="page page--wide">
   <header class="page-head">
     <a routerLink="/home" class="back">← Home</a>
     <h1>Movimenti</h1>
@@ -16,16 +16,13 @@
         <li class="tx card" [class.tx--in]="tx.type === 'deposit'" [class.tx--out]="tx.type !== 'deposit'">
           <div class="tx-main">
             <span class="tx-title">{{ label(tx) }}</span>
-            @if (tx.counterparty) {
-              <span class="tx-sub">→ {{ tx.counterparty }}</span>
-            }
             @if (tx.note) {
               <span class="tx-note">{{ tx.note }}</span>
             }
             <time class="tx-time">{{ tx.createdAt | date: 'dd MMM yyyy, HH:mm' }}</time>
           </div>
           <div class="tx-amount" [class.positive]="tx.type === 'deposit'">
-            {{ sign(tx) }}{{ bank.formatMoney(tx.amount) }}
+            {{ sign(tx) }}{{ bank.formatMoney(tx.amount, tx.currency) }}
           </div>
         </li>
       }

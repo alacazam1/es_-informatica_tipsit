@@ -3,16 +3,14 @@
     <a routerLink="/home" class="logo">bank123</a>
   </div>
   <div class="topnav__links">
-    <a routerLink="/home" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-    @if (bank.isOnboarded()) {
+    @if (bank.hasAccount()) {
+      <a routerLink="/home" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       <a routerLink="/deposit" routerLinkActive="is-active">Deposito</a>
       <a routerLink="/withdraw" routerLinkActive="is-active">Preleva</a>
       <a routerLink="/exchange-fiat" routerLinkActive="is-active">FIAT</a>
       <a routerLink="/exchange-crypto" routerLinkActive="is-active">Crypto</a>
       <a routerLink="/history" routerLinkActive="is-active">Movimenti</a>
-    } @else {
-      <a routerLink="/setup" routerLinkActive="is-active">Apri conto</a>
-      <a routerLink="/login" routerLinkActive="is-active">Accedi</a>
+      <button type="button" class="nav-btn" (click)="changeAccount()">Cambia conto</button>
     }
   </div>
 </nav>

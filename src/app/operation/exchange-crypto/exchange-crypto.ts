@@ -7,23 +7,20 @@ import { BankingService, CryptoCode } from '../../banking.service';
   selector: 'app-exchange-crypto',
   imports: [FormsModule, RouterLink],
   templateUrl: './exchange-crypto.html',
-  styleUrl: './exchange-crypto.css',
 })
 export class ExchangeCrypto {
   protected readonly bank = inject(BankingService);
 
-  amount: number | null = null;
   target: CryptoCode = 'BTC';
   message = signal<string | null>(null);
   error = signal(false);
 
-  submit(): void {
+  async submit(): Promise<void> {
     this.message.set(null);
-    const res = this.bank.exchangeCrypto(this.amount ?? NaN, this.target);
+    const res = await this.bank.convertCryptoBalance(this.target);
     if (res.ok) {
       this.error.set(false);
-      this.message.set('Acquisto crypto registrato (simulazione).');
-      this.amount = null;
+      this.message.set(res.message ?? 'Fatto.');
     } else {
       this.error.set(true);
       this.message.set(res.error);

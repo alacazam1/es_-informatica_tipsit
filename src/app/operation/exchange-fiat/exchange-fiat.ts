@@ -7,23 +7,20 @@ import { BankingService, FiatCode } from '../../banking.service';
   selector: 'app-exchange-fiat',
   imports: [FormsModule, RouterLink],
   templateUrl: './exchange-fiat.html',
-  styleUrl: './exchange-fiat.css',
 })
 export class ExchangeFiat {
   protected readonly bank = inject(BankingService);
 
-  amount: number | null = null;
   target: FiatCode = 'USD';
   message = signal<string | null>(null);
   error = signal(false);
 
-  submit(): void {
+  async submit(): Promise<void> {
     this.message.set(null);
-    const res = this.bank.exchangeFiat(this.amount ?? NaN, this.target);
+    const res = await this.bank.convertFiatBalance(this.target);
     if (res.ok) {
       this.error.set(false);
-      this.message.set('Cambio FIAT eseguito (simulazione).');
-      this.amount = null;
+      this.message.set(res.message ?? 'Fatto.');
     } else {
       this.error.set(true);
       this.message.set(res.error);

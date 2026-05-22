@@ -7,6 +7,5 @@ import { Navbar } from './frontEnd/navbar/navbar';
   selector: 'app-root',
   imports: [CommonModule, RouterOutlet, Navbar],
   templateUrl: 'app.html',
-  styleUrl: 'app.css',
 })
 export class App {}

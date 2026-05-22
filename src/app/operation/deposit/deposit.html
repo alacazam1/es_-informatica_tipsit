@@ -2,7 +2,7 @@
   <header class="page-head">
     <a routerLink="/home" class="back">← Home</a>
     <h1>Deposito</h1>
-    <p class="sub">Aggiungi fondi al saldo (simulazione)</p>
+    <p class="sub">Saldo attuale: {{ bank.formatMoney(bank.balance()) }}</p>
   </header>
 
   <form class="card form" (ngSubmit)="submit()">

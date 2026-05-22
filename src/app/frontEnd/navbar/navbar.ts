@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { BankingService } from '../../banking.service';
 
 @Component({
@@ -11,4 +11,10 @@ import { BankingService } from '../../banking.service';
 })
 export class Navbar {
   protected readonly bank = inject(BankingService);
+  private readonly router = inject(Router);
+
+  changeAccount(): void {
+    this.bank.disconnect();
+    void this.router.navigateByUrl('/account');
+  }
 }

@@ -8,24 +8,12 @@ import { BankTransaction } from '../../model/transaction.model';
   selector: 'app-history',
   imports: [CommonModule, RouterLink],
   templateUrl: './history.html',
-  styleUrl: './history.css',
 })
 export class History {
   protected readonly bank = inject(BankingService);
 
   protected label(tx: BankTransaction): string {
-    switch (tx.type) {
-      case 'deposit':
-        return 'Deposito';
-      case 'withdraw':
-        return 'Prelievo';
-      case 'exchange_fiat':
-        return 'Cambio FIAT';
-      case 'exchange_crypto':
-        return 'Cambio crypto';
-      default:
-        return 'Operazione';
-    }
+    return tx.type === 'deposit' ? 'Deposito' : 'Prelievo';
   }
 
   protected sign(tx: BankTransaction): string {

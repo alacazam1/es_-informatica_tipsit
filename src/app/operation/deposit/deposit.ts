@@ -7,7 +7,6 @@ import { BankingService } from '../../banking.service';
   selector: 'app-deposit',
   imports: [FormsModule, RouterLink],
   templateUrl: './deposit.html',
-  styleUrl: './deposit.css',
 })
 export class Deposit {
   protected readonly bank = inject(BankingService);
@@ -17,10 +16,9 @@ export class Deposit {
   message = signal<string | null>(null);
   error = signal(false);
 
-  submit(): void {
+  async submit(): Promise<void> {
     this.message.set(null);
-    const a = this.amount;
-    const res = this.bank.deposit(a ?? NaN, this.note.trim() || undefined);
+    const res = await this.bank.deposit(this.amount ?? NaN, this.note.trim() || undefined);
     if (res.ok) {
       this.error.set(false);
       this.message.set('Deposito registrato con successo.');
