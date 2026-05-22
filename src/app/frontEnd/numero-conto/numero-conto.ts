@@ -12,15 +12,15 @@ export class NumeroConto {
   protected readonly bank = inject(BankingService);
   private readonly router = inject(Router);
 
-  accountIdInput = '';
+  accountIdInput: string | number = '';
   error = '';
   submitting = false;
 
   async submit(): Promise<void> {
     this.error = '';
-    const id = Number.parseInt(this.accountIdInput.trim(), 10);
+    const id = this.parseAccountId(this.accountIdInput);
     if (!Number.isInteger(id) || id <= 0) {
-      this.error = 'Inserisci un ID conto valido (es. 1, 2 o 3).';
+      this.error = 'Inserisci un numero conto valido (es. 1).';
       return;
     }
 
@@ -33,5 +33,11 @@ export class NumeroConto {
     } else {
       this.error = res.error;
     }
+  }
+
+  private parseAccountId(value: string | number | null | undefined): number {
+    if (typeof value === 'number') return value;
+    if (value == null) return Number.NaN;
+    return Number.parseInt(String(value).trim(), 10);
   }
 }
